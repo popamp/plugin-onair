@@ -20,10 +20,6 @@ popamp-plugin-api = { git = "https://github.com/popamp/popamp-plugin-api", branc
 # libopus 1.3.1 transpiled to Rust: builds for wasm without a C compiler.
 unsafe-libopus = "0.2"
 
-# Until API 1.2 is on the API's main branch.
-[patch."https://github.com/popamp/popamp-plugin-api"]
-popamp-plugin-api = { path = "../../popamp-plugin-api" }
-
 [profile.release]
 # It encodes while the station is on air: fast beats small.
 opt-level = 3
