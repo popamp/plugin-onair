@@ -1,0 +1,98 @@
+id = "onair"
+name = "On Air"
+version = "0.1.0"
+api = "1.2"
+kind = "broadcast"
+description = "Broadcasts what plays to an Icecast server, as Ogg Opus."
+
+[permissions]
+# Any server: the user names it on the Access tab, and only that one opens.
+stream = ["*"]
+
+[[setting]]
+key = "server"
+label = "Server (host:port)"
+type = "text"
+tab = "Server"
+
+[[setting]]
+key = "tls"
+label = "Secure connection (TLS)"
+type = "bool"
+default = "false"
+tab = "Server"
+
+[[setting]]
+key = "mount"
+label = "Mount point"
+type = "text"
+default = "/live"
+tab = "Server"
+
+[[setting]]
+key = "user"
+label = "User name"
+type = "text"
+default = "source"
+tab = "Server"
+
+[[setting]]
+key = "password"
+label = "Source password"
+type = "password"
+tab = "Server"
+
+[[setting]]
+key = "name"
+label = "Station name"
+type = "text"
+tab = "Station"
+
+[[setting]]
+key = "genre"
+label = "Genre"
+type = "text"
+tab = "Station"
+
+[[setting]]
+key = "description"
+label = "Description"
+type = "text"
+tab = "Station"
+
+[[setting]]
+key = "website"
+label = "Website"
+type = "text"
+tab = "Station"
+
+[[setting]]
+key = "public"
+label = "List in the public directory"
+type = "bool"
+default = "false"
+tab = "Station"
+
+[[setting]]
+key = "bitrate"
+label = "Bitrate, kbps"
+type = "number"
+min = 32
+max = 256
+default = "128"
+tab = "Sound"
+
+[[setting]]
+key = "channels"
+label = "Channels"
+type = "choice"
+options = ["Stereo", "Mono"]
+default = "Stereo"
+tab = "Sound"
+
+[[setting]]
+key = "reconnect"
+label = "Connect again after a drop"
+type = "bool"
+default = "true"
+tab = "Sound"
