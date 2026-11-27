@@ -1,0 +1,31 @@
+[package]
+name = "popamp-plugin-onair"
+description = "On Air for Popamp: broadcasts what plays to an Icecast server, as Ogg Opus"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+authors = ["Gunyakov <web@gunyakov.pro>"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/popamp/plugin-onair"
+publish = false
+
+[lib]
+# cdylib is the plug-in; rlib lets `cargo test` run its logic natively.
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+base64 = "0.22"
+extism-pdk = "1.4"
+popamp-plugin-api = { git = "https://github.com/popamp/popamp-plugin-api", branch = "main" }
+# libopus 1.3.1 transpiled to Rust: builds for wasm without a C compiler.
+unsafe-libopus = "0.2"
+
+# Until API 1.2 is on the API's main branch.
+[patch."https://github.com/popamp/popamp-plugin-api"]
+popamp-plugin-api = { path = "../../popamp-plugin-api" }
+
+[profile.release]
+# It encodes while the station is on air: fast beats small.
+opt-level = 3
+lto = true
+strip = true
