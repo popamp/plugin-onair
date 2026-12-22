@@ -1,7 +1,7 @@
 [package]
 name = "popamp-plugin-onair"
 description = "On Air for Popamp: broadcasts what plays to an Icecast server, as Ogg Opus"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.89"
 authors = ["Gunyakov <web@gunyakov.pro>"]
@@ -16,7 +16,7 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 base64 = "0.22"
 extism-pdk = "1.4"
-popamp-plugin-api = { git = "https://github.com/popamp/popamp-plugin-api", branch = "main" }
+popamp-plugin-api = { git = "https://github.com/popamp/popamp-plugin-api", branch = "api-2" }
 # libopus 1.3.1 transpiled to Rust: builds for wasm without a C compiler.
 unsafe-libopus = "0.2"
 

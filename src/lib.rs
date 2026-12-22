@@ -13,7 +13,7 @@ pub mod station;
 mod plugin {
     use crate::station::{Link, Station};
     use extism_pdk::*;
-    use popamp_plugin_api::{stream_write_bytes, Feed, Opened, Received, Sent, StreamOpen, Tags, Version, VERSION};
+    use popamp_plugin_api::{stream_write_bytes, Feed, Opened, Received, Sent, StreamOpen, TrackMeta, Version, VERSION};
     use std::cell::RefCell;
 
     #[host_fn]
@@ -100,7 +100,7 @@ mod plugin {
     }
 
     #[plugin_fn]
-    pub fn track(Json(tags): Json<Tags>) -> FnResult<()> {
+    pub fn track(Json(tags): Json<TrackMeta>) -> FnResult<()> {
         on_air(|s| s.track(&mut Host, &tags))
     }
 

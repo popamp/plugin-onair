@@ -7,7 +7,7 @@ use crate::icecast::{self, About, Server, Sound};
 use crate::ogg::{self, Place};
 use crate::opus::{self, Encoder, FRAME};
 use crate::resample::Resampler;
-use popamp_plugin_api::Tags;
+use popamp_plugin_api::TrackMeta;
 
 /// How long the server has to answer the request, in seconds.
 pub const ANSWER_WAIT: f64 = 10.0;
@@ -124,7 +124,7 @@ impl Station {
     }
 
     /// A new track: the stream on air ends and the next carries its tags.
-    pub fn track(&mut self, link: &mut impl Link, tags: &Tags) -> Result<(), String> {
+    pub fn track(&mut self, link: &mut impl Link, tags: &TrackMeta) -> Result<(), String> {
         self.comments = comments_of(tags);
         if self.chain.is_some() {
             self.end_chain(link)?;
@@ -287,7 +287,7 @@ impl Station {
 }
 
 /// The tags a stream carries, as Vorbis comments.
-fn comments_of(tags: &Tags) -> Vec<String> {
+fn comments_of(tags: &TrackMeta) -> Vec<String> {
     [("TITLE", &tags.title), ("ARTIST", &tags.artist), ("ALBUM", &tags.album)]
         .into_iter()
         .filter_map(|(key, value)| value.as_deref().map(|v| (key, v.trim())))
@@ -473,7 +473,7 @@ mod tests {
     #[test]
     fn a_new_track_ends_the_stream_and_the_next_one_carries_its_title() {
         let (mut s, mut link) = on_air(false);
-        let tags = Tags { title: Some("Song".into()), artist: Some("Band".into()), album: Some(" ".into()), ..Tags::default() };
+        let tags = TrackMeta { title: Some("Song".into()), artist: Some("Band".into()), album: Some(" ".into()), ..TrackMeta::default() };
         s.track(&mut link, &tags).unwrap();
         play(&mut s, &mut link, 48_000, 1.0).unwrap();
         let pages = link.stream(0);
@@ -523,7 +523,7 @@ mod tests {
 
     #[test]
     fn comments_are_clipped_on_a_character() {
-        let long = Tags { title: Some("я".repeat(COMMENT_MAX)), ..Tags::default() };
+        let long = TrackMeta { title: Some("я".repeat(COMMENT_MAX)), ..TrackMeta::default() };
         let c = comments_of(&long);
         assert!(c[0].len() <= COMMENT_MAX && c[0].starts_with("TITLE=я"));
     }
