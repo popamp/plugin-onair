@@ -196,15 +196,16 @@ dependencies = [
 
 [[package]]
 name = "popamp-plugin-api"
-version = "1.2.0"
-source = "git+https://github.com/popamp/popamp-plugin-api?branch=main#ac88525e94f3000e194826b7d2bdfccf6ebba655"
+version = "2.0.0"
+source = "git+https://github.com/popamp/popamp-plugin-api?branch=main#1f15a65b7f2b0b2e23e63ad412310319f336225f"
 dependencies = [
  "serde",
+ "serde_json",
 ]
 
 [[package]]
 name = "popamp-plugin-onair"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "base64",
  "extism-pdk",

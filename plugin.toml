@@ -1,7 +1,7 @@
 id = "onair"
 name = "On Air"
-version = "0.1.0"
-api = "1.2"
+version = "0.2.0"
+api = "2.0"
 kind = "broadcast"
 description = "Broadcasts what plays to an Icecast server, as Ogg Opus."
 

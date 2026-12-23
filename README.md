@@ -14,8 +14,7 @@ of one core.
 
 ## Install
 
-You need a Popamp Plus whose plug-in API is 1.2 or newer, which means
-the release after 1.3.0. Clone the plug-in into Popamp's plug-ins folder:
+You need Popamp Plus 1.6.0 or newer (plug-in API 2.0). Clone the plug-in into Popamp's plug-ins folder:
 
 ```sh
 git clone https://github.com/popamp/plugin-onair ~/.local/share/popamp/plugins/onair
